@@ -1,0 +1,95 @@
+/* spectrum-page.css — 2026-10-04 새로 작성.
+   출처: spectrum.adobe.com/foundations/attention-hierarchy 1440·390 폭 computed style 실측(ref/ah_*_nodes.json).
+   옛 매뉴얼 조판(lib.py · web_css.py)의 규칙은 한 줄도 가져오지 않았다. 바꾼 것은 두 가지뿐:
+   ① 라운딩 전부 0(대표 지시) ② 서체 Adobe Clean → Pretendard.
+   ③ 서체 보정: 같은 굵기 값에서 Pretendard 획이 Adobe Clean보다 얇아(렌더 농도 실측 H2 59 대 42) 제목 600→700, 본문 400→500.
+      보정 뒤 농도 H1 35.1(레퍼 35.9) · H2 45.9(42.0) · 본문 153.9(148.6). */
+
+/* 서체 — 굵기별 파일을 직접 연결(가변 글꼴이 고정 굵기를 못 내는 문제 방지) */
+@font-face { font-family: 'Pretendard'; font-weight: 400; font-display: block; src: local('Pretendard Regular'), local('Pretendard-Regular'), url('fonts/Pretendard-Regular.otf') format('opentype'); }
+@font-face { font-family: 'Pretendard'; font-weight: 500; font-display: block; src: local('Pretendard Medium'), local('Pretendard-Medium'), url('fonts/Pretendard-Medium.otf') format('opentype'); }
+@font-face { font-family: 'Pretendard'; font-weight: 600; font-display: block; src: local('Pretendard SemiBold'), local('Pretendard-SemiBold'), url('fonts/Pretendard-SemiBold.otf') format('opentype'); }
+@font-face { font-family: 'Pretendard'; font-weight: 700; font-display: block; src: local('Pretendard Bold'), local('Pretendard-Bold'), url('fonts/Pretendard-Bold.otf') format('opentype'); }
+@font-face { font-family: 'Pretendard'; font-weight: 800; font-display: block; src: local('Pretendard ExtraBold'), local('Pretendard-ExtraBold'), url('fonts/Pretendard-ExtraBold.otf') format('opentype'); }
+
+:root {
+  --canvas: var(--spd-canvas);          /* 페이지 바탕 */
+  --layer: var(--spd-paper);           /* 메뉴 카드 · 레일 */
+  --ink: var(--spd-heading);             /* h1 · h2 */
+  --text: var(--spd-text);            /* 메뉴 강조 · 버튼 아이콘 */
+  --body: var(--spd-ref);            /* 본문 문단 */
+  --nav: rgba(41, 41, 41, .7);/* 메뉴 기본 */
+  --toc: var(--spd-sub);             /* 오른쪽 목차 */
+  --rule: rgba(0, 0, 0, .08); /* 절 사이 선 */
+  --toc-rule: rgba(0, 0, 0, .12);
+  --frame: inset 0 0 3px 0 var(--spd-paper), 0 0 .5px 0 rgba(0, 0, 0, .1), 0 9px 94.8px 0 rgba(0, 0, 0, .05);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--canvas); }
+body { margin: 0; background: var(--canvas); color: var(--body);
+  font-family: "Pretendard", "Pretendard Variable", -apple-system, sans-serif;
+  font-size: 16px; line-height: 24px; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+a { color: inherit; text-decoration: none; }
+
+/* 머리 — 높이 104, 로고 x37 y24 */
+.top { height: 104px; display: flex; align-items: center; justify-content: space-between; padding: 0 52px 0 37px; }
+.brand { font-size: 22px; line-height: 28px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.brand small { font-size: 14px; font-weight: 400; color: var(--body); }
+.acts { display: flex; align-items: center; gap: 20px; color: var(--text); font-size: 14px; }
+.btn { background: var(--ink); color: var(--spd-paper); font-weight: 700; font-size: 14px; line-height: 18px; padding: 7px 18px; }
+
+/* 판 — 레일 24+56 · 간격 6 · 메뉴 264 · 본문 x406 w643 · 목차 x1105 w296 */
+.frame { display: grid; grid-template-columns: 56px 264px 643px 296px; column-gap: 0; align-items: start;
+  padding-left: 24px; }
+.rail { grid-column: 1; position: sticky; top: 104px; background: var(--layer); box-shadow: var(--frame);
+  padding: 16px 12px; display: flex; flex-direction: column; gap: 22px; align-items: center; min-height: 348px; }
+.rail svg { width: 18px; height: 18px; stroke: var(--spd-sub); fill: none; stroke-width: 1.5; }
+.rail .on { position: relative; } .rail .on:before { content: ""; position: absolute; left: -9px; top: -1px; width: 2px; height: 20px; background: var(--ink); }
+.menu { grid-column: 2; margin-left: 6px; position: sticky; top: 104px; background: var(--layer); box-shadow: var(--frame);
+  padding: 16px 24px; }
+.menu .cap { font-size: 12px; line-height: 32px; font-weight: 700; color: var(--ink); }
+.menu a { display: flex; justify-content: space-between; font-size: 14px; line-height: 40px; color: var(--nav); }
+.menu a.on { color: var(--spd-ink); font-weight: 700; position: relative; }
+.menu a.on:before { content: ""; position: absolute; left: -6px; top: 11px; width: 2px; height: 18px; background: var(--ink); }
+main { grid-column: 3; margin-left: 62px; width: 643px; }  /* 24 + 56 + 264 + 62 = x406 */
+.toc { grid-column: 4; margin-left: 118px; width: 296px; position: sticky; top: 104px; }
+.toc ul { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--toc-rule); }
+.toc a { display: block; font-size: 14px; line-height: 19.6px; color: var(--toc); padding: 8px 12px; }
+.toc a.on { color: var(--ink); }
+
+/* 본문 — 절은 위아래 80 · 아래 선 1px rgba(0,0,0,.08) */
+section { padding: 80px 0; border-bottom: 1px solid var(--rule); }
+section:first-child { padding-top: 0; }
+section:last-child { border-bottom: 0; }
+h1 { margin: 0 0 8px; padding-bottom: 8px; font-size: 40px; line-height: 48px; font-weight: 700; color: var(--ink); letter-spacing: 0; }
+h2 { margin: 0 0 7px; font-size: 28px; line-height: 33.6px; font-weight: 700; color: var(--ink); letter-spacing: 0; }
+p { margin: 0 0 8px; }
+h2 + p { margin-top: 0; }
+p + h2, figure + h2, .fig + h2 { margin-top: 40px; }
+figure { margin: 40px 0 0; }
+figure img { display: block; width: 643px; max-width: 100%; height: auto; border-radius: 0; }
+figure + figure { margin-top: 39px; }
+figure.cap { margin-top: 32px; }               /* 캡션 달린 그림: 본문 → 그림 32 */
+figure.cap + figure.cap { margin-top: 24px; }  /* 캡션 → 다음 그림 24 */
+figcaption { font-size: 14px; line-height: 18px; color: var(--ink); margin-top: 9px; }
+figcaption b { font-weight: 700; margin-right: 6px; }
+
+.foot { padding: 200px 0 60px; text-align: center; font-size: 14px; line-height: 21px; color: var(--body); }
+
+/* 모바일 375~390 — 실측: 머리 104 그대로 · 레일 · 메뉴 · 목차 숨김 · 본문 좌우 31 · 제목 크기 데스크톱과 같음 */
+@media (max-width: 719px) {
+  .top { padding: 0 31px; }
+  .acts .btn { display: none; }
+  .frame { display: block; padding: 0 31px; }
+  .rail, .menu, .toc { display: none; }
+  main { margin: 0; width: auto; }
+}
+
+main p, main li { font-weight: 500; }  /* ③ 서체 보정 */
+
+/* 휴대폰 — 레퍼런스의 떠 있는 메뉴 버튼(왼쪽 아래 32×32, 검정) */
+.fab { display: none; }
+@media (max-width: 719px) { .fab { display: flex; position: fixed; left: 36px; bottom: 24px; width: 40px; height: 40px; background: var(--ink); align-items: center; justify-content: center; z-index: 5; }
+  .fab svg { width: 20px; height: 20px; stroke: var(--spd-paper); fill: none; stroke-width: 1.6; } }
+.acts .ic svg { width: 20px; height: 20px; stroke: var(--text); fill: none; stroke-width: 1.5; display: block; }

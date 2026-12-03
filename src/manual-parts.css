@@ -1,0 +1,464 @@
+/* manual-parts.css — 매뉴얼에만 필요한 부품 3종. spectrum-page.css(골든 검증 통과 틀) 위에만 얹는다.
+   값 출처: design-systems/spectrum-doc/tokens.json measured(표 · h3 · 카드) — 새로 지어낸 값 없음.
+   부품: ① 그림 패널(.panel) ② 표(table) ③ 체크리스트(.checks). 칩 · 상자 · 배지 · 범례는 만들지 않는다. */
+
+h3 { margin: 32px 0 8px; font-size: 18px; line-height: 21.6px; font-weight: 600; color: var(--text); }
+h2 + h3 { margin-top: 16px; }
+p b, li b { color: var(--text); font-weight: 600; }
+.src { margin-top: 16px; font-size: 14px; line-height: 18px; color: var(--body); }   /* 절 끝 출처 한 줄 = 레퍼런스 figcaption 문법 */
+.src span + span:before { content: " · "; color: var(--body); }
+.path { font-size: 14px; line-height: 21px; color: var(--text); }
+a.ref { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(0,0,0,.25); white-space: nowrap; }
+
+/* ① 그림 패널 — 레퍼런스 그림 자리(643 폭)에 흰 판 */
+.panel { background: var(--layer); padding: 48px 40px; }
+figure.panelfig { margin: 40px 0 0; }
+figure.panelfig figcaption { margin-top: 9px; }
+
+/* 시간축 패널 — 눈금 4, 왼쪽이 먼저 */
+.tl { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 16px; position: relative; padding-top: 4px; }
+.tl:before { content: ""; position: absolute; left: 0; right: 0; top: 50px; border-top: 1px solid var(--ink); }
+.tl:after { content: ""; position: absolute; right: -1px; top: 47px; border: 3.5px solid transparent; border-left: 7px solid var(--ink); border-right: 0; }
+.tl .k { display: none; }
+.tl .v { font-size: 22px; line-height: 28px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.tl .dot { width: 9px; height: 9px; background: var(--layer); border: 1px solid var(--ink); margin: 13px 0 16px; position: relative; }
+.tl .it + .it { margin-top: 16px; }
+.tl .t { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); text-wrap: balance; }
+.tl .s { font-size: 14px; line-height: 20px; color: var(--body); }
+.tl .r { font-size: 14px; line-height: 20px; margin-top: 4px; }
+
+/* ② 표 — Spectrum 표 실측: 머리 14/700 var(--spd-text) · 칸 14 var(--spd-ref) · 행 사이 1px rgba(0,0,0,.2) · 바깥 테두리 · 채움 없음 */
+table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 32px 0 0; font-size: 14px; line-height: 18px; }
+th { text-align: left; font-weight: 700; color: var(--text); padding: 11px 8px 11px 16px; border-top: 1px solid rgba(0,0,0,.2); border-bottom: 1px solid rgba(0,0,0,.2); vertical-align: bottom; }   /* 머리행 위 시작선(2026-10-04 대표 지시, 표 공통) */
+td { color: var(--body); padding: 11px 8px 11px 16px; border-bottom: 1px solid rgba(0,0,0,.2); vertical-align: top; text-wrap: pretty; }
+th:first-child, td:first-child { padding-left: 0; }
+td.h { font-weight: 700; color: var(--text); white-space: nowrap; }
+td.n { font-weight: 700; color: var(--ink); width: 28px; }
+
+/* ③ 체크리스트 — 카드 밖 본문 흐름(카드는 그림 용도로만) */
+.checks { margin-top: 32px; }
+.checks { display: grid; row-gap: 40px; }
+.checks .hd { display: block; margin-bottom: 6px; }
+.checks .hd b { font-size: 18px; line-height: 21.6px; font-weight: 600; color: var(--ink); }
+.checks .hd span { display: block; margin-top: 4px; font-size: 14px; line-height: 18px; color: var(--body); }
+.checks ul { list-style: none; margin: 0; padding: 0; }
+.checks li { position: relative; padding: 8px 0 8px 30px; font-size: 14px; line-height: 20px; color: var(--text); text-wrap: pretty; }
+.checks li:before { content: ""; position: absolute; left: 0; top: 10px; width: 16px; height: 16px; border: 2px solid var(--spd-sub); }
+
+/* 목록 */
+ul.dots { margin: 8px 0 0; padding-left: 20px; } ul.dots li { margin: 0 0 8px; text-wrap: pretty; }
+
+@media (max-width: 719px) {
+  .panel { padding: 20px 16px; }
+  .tl { grid-template-columns: 1fr; row-gap: 20px; padding-left: 20px; }
+  .tl:before { left: 4px; right: auto; top: 6px; bottom: 6px; border-top: 0; border-left: 2px solid var(--ink); }
+  .tl:after { display: none; }
+  .tl .dot { position: absolute; left: -20px; top: 22px; margin: 0; }
+  .tl > div { position: relative; }
+  /* 표 → 행마다 세로로 쌓기: 첫 칸 = 굵은 제목, 나머지 칸은 그 아래 */
+  table, tbody, tr, td { display: block; width: auto !important; }
+  table colgroup, table thead { display: none; }
+  tr { border-bottom: 1px solid rgba(0,0,0,.2); padding: 10px 0; }
+  td { border: 0; padding: 2px 0 !important; }
+  td.h, td.n { white-space: normal; }
+  td.n { display: inline-block; width: auto; margin-right: 6px; }
+  td.n + td { display: inline-block; font-weight: 700; color: var(--text); }
+  td[data-l]:not(.h):not(.n):not(.n + td) { position: relative; padding-left: 64px !important; }
+  td[data-l]:not(.h):not(.n):not(.n + td):before { content: attr(data-l); position: absolute; left: 0; top: 2px; font-weight: 600; color: var(--text); }
+  td[data-l=""] { padding-left: 0 !important; }
+  td[data-l=""]:before { content: none !important; }
+  .top .brand { font-size: 18px; line-height: 24px; } .top .brand small, .acts > span:first-child { display: none; }
+}
+main p, main li { text-wrap: pretty; }
+
+/* 높은 주의 1곳 — 시간축 1번(가장 먼저 처리)만 시스템 강조색 */
+:root { --accent: var(--spd-accent); }
+.tl > div:first-child .dot { background: var(--accent); border-color: var(--accent); }
+.tl .r a.ref { text-decoration: none; color: var(--body); }
+.menu a { font-weight: 500; } .menu a.on { font-weight: 700; }   /* 서체 보정(spectrum-page.css ③)과 같은 이유 */
+
+/* 아이콘 레일 없음(2026-10-04 대표 지시: 메뉴 카드와 중복) — 메뉴 x24 · 본문 x344 · 목차 x1043, 메뉴→본문 56 은 레퍼런스 간격 그대로 */
+.frame.norail { grid-template-columns: 264px 643px 296px; }
+.frame.norail .menu { grid-column: 1; margin-left: 0; }
+.frame.norail main { grid-column: 2; margin-left: 56px; }
+.frame.norail .toc { grid-column: 3; margin-left: 112px; }
+
+/* 상단 GNB 고정(2026-10-04 대표 지시) — 바탕색을 깔아 아래 본문이 비치지 않게, 스크롤하면 아래 가는 선 */
+.top { position: sticky; top: 0; z-index: 10; background: var(--canvas); }
+.top.scrolled { box-shadow: 0 1px 0 var(--rule); }
+main h2[id] { scroll-margin-top: 128px; }   /* 고정 헤더(104) 아래로 목차 이동 */
+.toc a.on { color: var(--ink); font-weight: 600; box-shadow: inset 2px 0 0 var(--ink); margin-left: -2px; padding-left: 14px; }
+
+/* 도형 · 다이어그램 선은 1px(2026-10-04 대표 지시) */
+@media (max-width: 719px) { .tl:before { border-left-width: 1px; } }
+
+/* 절 목차는 왼쪽 메뉴의 현재 장 아래로(오른쪽 목차 없음) — 레퍼런스 메뉴의 펼친 하위 항목 문법 */
+.frame.notoc { grid-template-columns: 264px 643px; }
+.menu a.open { color: var(--text); }
+.menu a.open span { font-size: 12px; }
+.menu .sub { margin: 0 0 4px; }
+.menu .sub a { padding-left: 16px; line-height: 36px; font-weight: 500; color: var(--nav); }
+.menu .sub a.on { color: var(--spd-ink); font-weight: 700; }
+.menu .sub a.on:before { content: ""; position: absolute; left: 10px; top: 9px; width: 2px; height: 18px; background: var(--ink); }
+.menu .sub a { position: relative; }
+.menu a.open:before { content: none; }
+
+/* 왼쪽 메뉴 v2 — 디자인레퍼런스 #132(dd73720c…jpg) 구조를 Spectrum 메뉴 카드 안에:
+   그룹 라벨 · 아이콘 + 이름 행 · 현재 장 = 면 채움 + 위 꺾쇠 · 하위 절 = 세로 연결선 + 꺾임 + 점 · 접힌 장 = 아래 꺾쇠 */
+.menu { padding: 16px 12px; }
+.menu .grp { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--spd-ref); padding: 16px 12px 8px; }
+.menu .grp:first-child { padding-top: 4px; }
+.menu a.row { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--nav); }
+.menu a.row .lb { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu a.row:hover { background: var(--canvas); }
+.menu a.row.cur { background: var(--spd-gray100); color: var(--spd-ink); font-weight: 700; }
+.menu a.row:before, .menu a.on:before { content: none !important; }
+.menu svg.ni { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--spd-sub); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.menu a.row.cur svg.ni { stroke: var(--spd-ink); }
+.menu svg.cv { width: 14px; height: 14px; flex: none; fill: none; stroke: var(--spd-ref); stroke-width: 1.5; }
+.menu .tree { position: relative; margin: 4px 0 6px; }
+.menu .tree:before { content: ""; position: absolute; left: 20px; top: 0; bottom: 18px; border-left: 1px solid var(--spd-rule-mid); }   /* 아이콘 가운데(12+9-1) */
+.menu .tree a { position: relative; display: block; padding: 0 12px 0 46px; font-size: 14px; line-height: 36px; font-weight: 500; color: var(--nav); }
+.menu .tree a:after { content: ""; position: absolute; left: 20px; top: 9px; width: 12px; height: 9px; border-left: 1px solid var(--spd-rule-mid); border-bottom: 1px solid var(--spd-rule-mid); }
+.menu .tree a:before { content: "" !important; position: absolute; left: 32px; top: 15px; width: 5px; height: 5px; border: 1px solid var(--spd-rule-mid); background: var(--layer); z-index: 1; }
+.menu .tree a.on { color: var(--spd-ink); font-weight: 700; }
+.menu .tree a.on:before { background: var(--ink); border-color: var(--ink); }
+
+/* 절 목차 — 글자 앞 사각 점 없음(연결선만) */
+.menu .tree a:before { content: none !important; }
+.menu .tree a:after { width: 14px; }
+.menu .tree a { padding-left: 44px; }
+
+/* 화면 캡처 썸네일 — 흰 판, 상하좌우 같은 여백(공통) */
+figure.shotfig { margin: 40px 0 0; }
+.shot { background: var(--layer); padding: 32px; }
+.shot img { display: block; width: 100%; height: auto; }
+@media (max-width: 719px) { .shot { padding: 16px; } }
+
+/* 여백 = 정보 유사도(2026-10-04 대표 지시): 소제목은 앞 블록과 떼고(56) 자기 내용에 붙인다(12).
+   같은 값(32/32)이면 소제목이 위 · 아래 어느 쪽 것인지 안 보인다. */
+h3 { margin-top: 56px; margin-bottom: 0; }
+h2 + h3 { margin-top: 24px; }
+h3 + table, h3 + ul.dots, h3 + .checks, h3 + p, h3 + figure, h3 + .shotfig { margin-top: 12px; }
+
+/* ── v26 전 장 확장 · 2026-10-04 대표 지시 ─────────────────────────────
+   ① 좌측 네비 = 회색 바탕(카드 그림자 없음) · 현재 장은 흰 칸  ② 본문 = 흰 판
+   ③ 본문의 주요 정보를 흐린 회색으로 빼지 않는다(본문 · 표 · 목록 = var(--spd-text), 회색은 출처 · 캡션 같은 보조만)
+   ④ 여백을 넉넉하게(절 112 · 판 안 여백 72/88 · 문단 간격 16 · 행간 28) */
+:root { --side: var(--spd-gray100); --paper: var(--spd-paper); --body: var(--spd-text); --muted: var(--spd-sub); }
+html, body { background: var(--side); }
+body { color: var(--body); }
+.top { background: var(--side); }
+.top.scrolled { box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+.frame.norail.notoc { grid-template-columns: 288px minmax(0, 1fr); padding: 0 24px 0 16px; column-gap: 0; }
+.frame.norail .menu { background: transparent; box-shadow: none; padding: 8px 12px 24px; top: 104px; max-height: calc(100vh - 104px); overflow-y: auto; }
+.menu a.row { height: 42px; color: var(--spd-text); }
+.menu a.row:hover { background: rgba(255,255,255,.6); }
+.menu a.row.cur { background: var(--paper); color: var(--spd-ink); }
+.menu .grp { color: var(--spd-ref); }
+.frame.norail main { margin-left: 16px; width: auto; max-width: 960px; background: var(--paper); padding: 72px 88px 56px; min-height: calc(100vh - 128px); }
+main p, main li { font-size: 16px; line-height: 28px; color: var(--body); font-weight: 500; }
+main p { margin: 0 0 16px; }
+td { color: var(--body); font-size: 15px; line-height: 24px; padding-top: 14px; padding-bottom: 14px; }
+th { font-size: 14px; padding-top: 14px; padding-bottom: 14px; }
+.checks li { color: var(--body); font-size: 15px; line-height: 24px; }
+.tl .s { color: var(--body); }
+section { padding: 88px 0; }
+section.head { padding: 0 0 72px; }
+section:first-child { padding-top: 0; }
+h1 { font-size: 40px; line-height: 50px; margin-bottom: 16px; }
+h2 { font-size: 28px; line-height: 36px; margin-bottom: 20px; }
+h3 { font-size: 19px; line-height: 26px; color: var(--spd-ink); }
+table, .checks, figure, figure.shotfig, figure.panelfig, .copy, ol.steps, .figgrid { margin-top: 40px; }
+.src, figcaption { color: var(--muted); }
+.shot { background: var(--spd-layer1); padding: 40px; }
+.panel { background: var(--spd-layer1); }
+
+.kicker { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--muted); margin-bottom: 12px; }
+p.lead { font-size: 19px; line-height: 32px; color: var(--body); margin: 0; }
+p.path { font-size: 14px; line-height: 22px; color: var(--spd-ink); font-weight: 600; margin-top: 24px; }
+p.note { margin-top: 24px; padding-left: 16px; border-left: 2px solid var(--ink); }
+p.note b { margin-right: 10px; color: var(--spd-ink); }
+h4 { margin: 40px 0 0; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--spd-ink); }
+.grp-l { margin: 40px 0 0; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--spd-ink); }
+ul.dots.fine li { font-size: 14px; line-height: 22px; color: var(--muted); }
+ol.steps { list-style: none; margin: 40px 0 0; padding: 0; counter-reset: st; border-top: 1px solid rgba(0,0,0,.12); }
+ol.steps li { counter-increment: st; position: relative; padding: 18px 0 18px 52px; border-bottom: 1px solid rgba(0,0,0,.12); }
+ol.steps li:before { content: counter(st, decimal-leading-zero); position: absolute; left: 0; top: 18px; font-weight: 700; color: var(--spd-ink); }
+ol.steps li b { display: block; color: var(--spd-ink); font-weight: 700; }
+ol.steps li span { display: block; }
+.copy { background: var(--spd-layer1); padding: 32px 36px; }
+.copy .cl { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--muted); margin-bottom: 12px; }
+.copy p:last-child { margin-bottom: 0; }
+.figgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.figgrid figure.shotfig { margin: 0; } .figgrid .shot { padding: 0; background: transparent; }
+.checks.cards .hd span { color: var(--muted); }
+.checks.cards ul { margin-top: 4px; }
+.checks.cards p.cfoot { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+table.log td { height: 44px; }
+.print-only { display: none; }
+@media print { .print-only { display: table-row; } }
+.pager { display: flex; justify-content: space-between; gap: 24px; margin-top: 112px; padding-top: 32px; border-top: 1px solid rgba(0,0,0,.12); }
+.pager a { display: block; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--spd-ink); }
+.pager a span { display: block; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
+.pager a.nx { text-align: right; }
+.foot { padding: 72px 0 48px; }
+@media (max-width: 719px) {
+  .frame.norail.notoc { display: block; padding: 0 12px; }
+  .frame.norail main { margin: 0; padding: 40px 24px; }
+  .figgrid { grid-template-columns: 1fr; }
+  section { padding: 72px 0; }
+}
+
+/* 태블릿(1023 이하) — 메뉴를 접고 본문만(가로 넘침 방지, site-qa 768 실측) */
+@media (max-width: 1023px) {
+  .frame.norail.notoc { display: block; padding: 0 16px; }
+  .frame.norail .menu { display: none; }
+  .frame.norail main { margin: 0; padding: 48px 40px; }
+  .fab { display: flex; position: fixed; left: 24px; bottom: 24px; width: 40px; height: 40px; background: var(--spd-heading); align-items: center; justify-content: center; z-index: 5; }
+  .fab svg { width: 20px; height: 20px; stroke: var(--spd-paper); fill: none; stroke-width: 1.6; }
+  table { table-layout: auto; }
+}
+@media (max-width: 1023px) { table { table-layout: fixed; } td, th { overflow-wrap: anywhere; word-break: break-word; } }
+td.h { white-space: normal; }   /* 첫 칸이 긴 문장인 표가 있어 줄바꿈 허용(site-qa 768 가로 넘침) */
+
+button.btn { border: 0; cursor: pointer; font-family: inherit; }
+
+/* ── 행간 · 묶음 좁히기 · 2026-10-05 대표 지시 「행간 규칙이 가독성에 도움이 안 됨, 더 좁혀야」 ──
+   제목 → 설명 12 · 설명 → 경로 12 · 경로 → 그 화면 16(경로와 캡처는 한 묶음) · 본문 행간 28 → 26 · 문단 간격 16 → 12 */
+main p, main li { line-height: 26px; }
+main p { margin-bottom: 12px; }
+h2 { margin-bottom: 12px; }
+h1 { margin-bottom: 12px; }
+p.path { margin-top: 12px; margin-bottom: 0; font-size: 14px; line-height: 22px; font-weight: 600; }
+p.path + figure, p.path + .shotfig, p.path + table, p.path + .panelfig, p.path + .figgrid { margin-top: 16px; }
+
+/* 메뉴 경로 = 실제 링크 · 링크 색(시스템 파랑, 링크 · 정보에만 쓰는 색) */
+p.path a { color: var(--spd-accent, #3B63FB); text-decoration: none; display: inline; }
+p.path a:hover { text-decoration: underline; text-underline-offset: 3px; }
+p.path svg.ext { width: 14px; height: 14px; margin-left: 4px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media print { p.path a { color: var(--spd-ink); } p.path svg.ext { display: none; } }
+
+/* ── 표 · 2026-10-05 대표 지시: 행 위아래 여백 좁게 · 선은 가늘고 조금 더 진하게 · 머리행과 데이터 행 구분 ──
+   선 0.5px rgba(0,0,0,.42)(레티나 머리카락선, 일반 화면은 1px로 그려짐) · 행 9/9 · 머리행 = 연회색 면 + 진한 아래선 */
+table { border-collapse: collapse; }
+th, td { border-top: 0; border-bottom: .5px solid rgba(0,0,0,.42); }
+td { padding-top: 9px; padding-bottom: 9px; }
+th { padding-top: 9px; padding-bottom: 9px; background: var(--spd-layer1, #F5F5F5); border-top: .5px solid rgba(0,0,0,.42); border-bottom: 1px solid var(--spd-ink, #131313); }
+th:first-child, td:first-child { padding-left: 12px; }   /* 머리행 면 안쪽 여백 — 번호 · 첫 칸 글자와 머리 글자가 같은 선 */
+td.n { width: 40px; }
+
+/* 흐름도 + 상세 목록 한 목록(2026-10-05 대표 지시: 같은 01~05를 두 번 그리지 않음) — 이름 옆 시점은 보조 글자 */
+ol.steps li b em.when { font-style: normal; font-weight: 500; font-size: 14px; color: var(--muted); margin-left: 10px; }
+ol.steps li span.when { display: block; font-size: 14px; color: var(--muted); }
+/* 예외 상황 안내 문구 — 처리 방법 바로 아래에 붙인다 */
+p + .copy { margin-top: 12px; }
+
+/* 표 선 통일(2026-10-05 대표 지시: 라인 컬러 · 두께 모두 동일) — 머리행 구분은 면으로만 */
+th { border-bottom: .5px solid rgba(0,0,0,.42) !important; border-top: .5px solid rgba(0,0,0,.42) !important; }
+td { border-bottom: .5px solid rgba(0,0,0,.42) !important; }
+
+/* 이어 쓴 원숫자 목록은 번호마다 줄을 바꾼다 — 번호 뒤 글자가 같은 선에서 시작(내어쓰기) */
+.nlist { display: block; padding-left: 1.4em; text-indent: -1.4em; }
+.nlist br.nb { display: block; content: ""; margin-top: 6px; }
+
+/* 문구 샘플 묶음 — 소제목 · 상자 · 상자는 한 묶음(붙임 12), 묶음끼리는 소제목 위 56 */
+h3 + .copy, .copy + .copy, p + .copy { margin-top: 12px; }
+.copy { padding: 24px 28px; }
+.copy p { margin-bottom: 8px; }
+
+/* 마지막 절 아래 선 · 여백 없음 — 이전/다음(.pager) 위 선 하나만 남긴다(2026-10-05 대표 지시: 겹친 선 제거) */
+main section:last-of-type:not(.head) { border-bottom: 0; padding-bottom: 0; }
+
+/* ── 알림(callout) v2 · 2026-10-05 대표 지시 「참고 · 금지 · 확인 잘 안 보임, 세로 라인 삭제」 ──
+   Spectrum in-line alert 문법: 면 + 아이콘 + 굵은 라벨. 세로선 없음.
+   금지 = negative(빨강) · 주의 = notice(주황) · 확인 = informative(파랑) · 그 밖 = 중립(연회색 면 + 검정 라벨) */
+.callout { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 12px; align-items: start;
+  margin-top: 24px; padding: 16px 20px; background: var(--spd-layer1, #F8F8F8); }
+.callout + .callout { margin-top: 8px; }
+.callout .cl { display: flex; align-items: center; gap: 6px; font-size: 15px; line-height: 26px; font-weight: 700; color: var(--spd-ink, #131313); white-space: nowrap; }
+.callout .cl svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.callout p { margin: 0 !important; }
+.callout p b { color: var(--spd-ink); font-weight: 700; }
+.callout.c-neg { background: var(--spd-negative-tint, #FFEBE8); } .callout.c-neg .cl { color: var(--spd-negative, #D73220); }
+.callout.c-warn { background: var(--spd-notice-tint, #FFECCF); } .callout.c-warn .cl { color: var(--spd-notice, #C24E00); }
+.callout.c-info { background: var(--spd-accent-tint, #E5F0FE); } .callout.c-info .cl { color: var(--spd-accent, #3B63FB); }
+@media (max-width: 719px) { .callout { grid-template-columns: 1fr; row-gap: 4px; padding: 14px 16px; } }
+@media print { .callout { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* 문장마다 줄 바꿈(br.sb) — 같은 블록 안이라 문단 간격 없이 바로 다음 줄 */
+br.sb { display: block; content: ""; }
+
+/* 원숫자 목록 v2 — 항목마다 블록 · 같은 내어쓰기(번호 칸 1.4em) */
+.nlist { display: block; padding-left: 0; text-indent: 0; }
+.nlist .ni { display: block; padding-left: 1.4em; text-indent: -1.4em; }
+.nlist .ni + .ni { margin-top: 6px; }
+
+/* 절이 표 · 번호 목록(아래 선이 있는 블록)으로 끝나면 절 구분선을 그리지 않는다 — 마감선과 겹침(2026-10-05 대표 지시). 절 사이 간격은 그대로 */
+main section:has(> table:last-child), main section:has(> ol.steps:last-child) { border-bottom: 0; }
+
+/* 소제목(h3 · h4 · 묶음 라벨 .grp-l · 체크 묶음 제목) → 바로 아래 내용 = 12px 하나로 통일(2026-10-05 대표 지시: 제목과 리스트 사이 여백이 제각각) */
+main h3 + *, main h4 + *, main .grp-l + *, .checks .hd + ul { margin-top: 12px !important; }
+main h4 { margin-bottom: 0; }
+
+/* 좁은 화면 메뉴 서랍 — 왼쪽 아래 버튼으로 연다(전에는 사용 안내로 이동만 해 부록에 갈 수 없었음) */
+button.fab { border: 0; cursor: pointer; padding: 0; }
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.32); z-index: 30; }
+@media (max-width: 1023px) {
+  body.menu-open .frame.norail .menu { display: block !important; position: fixed; left: 0; top: 0; bottom: 0; width: min(320px, 86vw);
+    max-height: none; z-index: 40; background: var(--spd-gray100, #E9E9E9); padding: 24px 12px 96px; overflow-y: auto; box-shadow: 0 0 40px rgba(0,0,0,.18); }
+  body.menu-open .fab { z-index: 50; }
+  body.menu-open { overflow: hidden; }
+}
+
+/* 이미지 자료실 — 카드 격자 · 썸네일 + 용도별 내려받기 */
+.libgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.libgrid.logo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.libcard { margin: 0 !important; background: var(--spd-layer1, #F8F8F8); }
+.libcard .lt { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #FFF; }
+.libcard.dark .lt { background: #1D1D1D; }
+.libcard .lt img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.libgrid.logo .lt img { max-width: 70%; max-height: 70%; }
+.libcard figcaption { padding: 12px 14px 14px; margin: 0 !important; color: var(--spd-text) !important; }
+.libcard figcaption b { display: block; font-size: 15px; line-height: 22px; color: var(--spd-ink); }
+.libcard .nm { display: block; font-size: 12px; line-height: 18px; color: var(--muted, #8F8F8F); }
+.libcard .dls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.libcard a.dl { font-size: 13px; line-height: 18px; padding: 6px 10px; background: #FFF; border: .5px solid rgba(0,0,0,.42); color: var(--spd-ink); white-space: nowrap; }
+.libcard a.dl.main { background: var(--spd-ink, #131313); color: #FFF; border-color: var(--spd-ink, #131313); }
+.libcard a.dl:hover { text-decoration: underline; }
+@media (max-width: 1023px) { .libgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 719px) { .libgrid, .libgrid.logo { grid-template-columns: 1fr; } }
+
+/* ── 묶음 구분 · 2026-10-05 대표 지시 「정보 그룹핑을 위한 섹션 구분 여백 더」 ──
+   경로 줄은 새 화면 묶음의 시작 — 앞 묶음(목록 · 알림 · 표 · 그림)과 56px 띄우고, 소제목 · 요약 바로 아래는 붙임 그대로 */
+div + p.path, ol + p.path, ul + p.path, table + p.path, figure + p.path { margin-top: 56px; }
+
+/* ── 자료실 버튼 · 메뉴 접기 · 2026-10-05 대표 지시 「버튼 가로값 동일 · 순서 통일」「아코디언 닫히게」 ── */
+.libcard .dls { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.libcard a.dl, .libcard span.dl { display: block; width: 100%; box-sizing: border-box; text-align: center; }
+.libcard span.dl.none { visibility: hidden; font-size: 13px; line-height: 18px; padding: 6px 10px; border: .5px solid transparent; }
+.libcard span.dl.none:before { content: "\00a0"; }
+.menu a.row.cur.closed + .tree { display: none; }
+.menu a.row.cur .cv { transition: transform .15s; }
+.menu a.row.cur.closed .cv { transform: rotate(180deg); }
+
+/* 2026-10-05 대표 지시 「용량 · 이미지명 제거, 버튼 세 개 가로값 동일」 → 한 줄 3칸 균등 */
+.libcard .dls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.libcard a.dl, .libcard span.dl { padding: 6px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 버튼 세 개가 잘리지 않도록 사진 카드는 한 줄 2장(로고와 같은 폭) */
+.libgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1023px) { .libgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 559px) { .libgrid { grid-template-columns: 1fr; } }
+/* 펼침 화살표는 누르기 쉽게 터치 영역만 넓힌다(보이는 크기는 그대로) */
+.menu a.row svg.cv { box-sizing: content-box; padding: 8px; margin: -8px -8px -8px 0; cursor: pointer; }
+/* ── 차종별 문구 아코디언 · 복사 버튼 · 2026-10-05 대표 지시 「차종별로 아코디언 메뉴 형태로」 ── */
+.acc { margin-top: 24px; border-top: .5px solid rgba(0,0,0,.42); }
+.acc-i { border-bottom: .5px solid rgba(0,0,0,.42); }
+.acc-i > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 14px 4px; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--spd-ink, #131313); cursor: pointer; }
+.acc-i > summary::-webkit-details-marker { display: none; }
+.acc-i > summary:after { content: ""; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin: -4px 6px 0 0; transition: transform .15s; }
+.acc-i[open] > summary:after { transform: rotate(-135deg); margin-top: 4px; }
+.acc-b { padding: 0 0 16px; }
+.acc-b .copy { margin-top: 0; }
+.acc-b .copy + .copy { margin-top: 8px; }
+.copy .cl { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.copy .cpy { font: inherit; font-size: 13px; line-height: 18px; font-weight: 600; padding: 4px 12px; background: #FFF; color: var(--spd-ink, #131313); border: .5px solid rgba(0,0,0,.42); border-radius: 0; cursor: pointer; }
+.copy .cpy:hover { background: var(--spd-ink, #131313); color: #FFF; }
+@media print { .acc-i > summary:after, .copy .cpy { display: none; } .acc-b { display: block !important; } }
+/* 표 바로 아래 문단 · 알림은 표에 딸린 설명 — 붙임 간격 16px(표 선에 글자가 닿지 않게) */
+table + p, table + .callout { margin-top: 16px; }
+/* ── 사진 썸네일 규격 · 2026-10-05 대표 지시 「가로 세로 사이즈 규격 맞추고 정렬 맞추기」 ──
+   틀은 3:2 고정, 사진은 틀을 꽉 채움(cover) · 캡션은 사진 왼쪽 끝과 같은 선, 같은 줄 캡션은 같은 높이에서 시작 */
+.figgrid { align-items: start; }
+.figgrid figure.shotfig { margin: 0; }
+.figgrid .shot { padding: 0 !important; background: var(--spd-gray100, #F3F3F3); aspect-ratio: 3 / 2; overflow: hidden; }
+.figgrid .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.figgrid figcaption { margin: 12px 0 0; padding: 0; text-align: left; }
+
+/* ── 2026-11-02 대표 지시: 좌측 메뉴 행간을 기존의 50%로 · 스크롤 막대 바탕에 흰색 없음 ──
+   행 사이 여백(행 높이 − 글줄 20)을 절반으로: 장 행 42 → 31, 절 행 36 → 28(글줄 20 + 위아래 4) */
+.menu a.row { height: 31px; }
+.menu .grp { padding: 8px 12px 4px; }
+.menu .grp:first-child { padding-top: 2px; }
+.menu .tree { margin: 2px 0 3px; }
+.menu .tree:before { bottom: 14px; }
+.menu .tree a { line-height: 20px; padding-top: 4px; padding-bottom: 4px; }
+.menu .tree a:after { top: 5px; }
+.frame.norail .menu, html { scrollbar-color: rgba(0, 0, 0, .22) transparent; scrollbar-width: thin; }
+.frame.norail .menu::-webkit-scrollbar, html::-webkit-scrollbar { width: 8px; background: transparent; }
+.frame.norail .menu::-webkit-scrollbar-track, html::-webkit-scrollbar-track { background: transparent; }
+.frame.norail .menu::-webkit-scrollbar-thumb, html::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .22); border-radius: 4px; }
+
+/* ── 2026-11-26 대표 지시 「한 줄에 같은 컬러 사진 3종」「대표사진용 · 예약 상품용 배경색 구분」「버튼 좌측 정렬」 ── */
+.libgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1023px) { .libgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 559px) { .libgrid { grid-template-columns: 1fr; } }
+.libcard .dls { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 6px; }
+.libcard a.dl { display: inline-block; width: auto; padding: 6px 10px; }
+.libcard a.dl.rep { background: var(--spd-accent-tint, #E5F0FE); border-color: var(--spd-accent, #3B63FB); color: var(--spd-ink, #131313); }
+.libcard figcaption { padding: 10px 10px 12px; }
+.libcard a.dl { font-size: 12px; line-height: 16px; padding: 5px 8px; }
+/* 글꼴 표 다운로드 버튼(2026-11-26) */
+a.dlbtn { display: inline-block; font-size: 12px; line-height: 16px; padding: 5px 12px; background: var(--spd-ink, #131313); color: #FFF !important; border: .5px solid var(--spd-ink, #131313); text-decoration: none; white-space: nowrap; }
+a.dlbtn:hover { text-decoration: underline; }
+/* 2026-11-26 대표 지시 「회색 박스 삭제 · 대표사진용은 원본과 같은 색 · 버튼 가로값 동일 · 마우스 오버 밑줄 없음」 */
+.libcard { background: transparent; }
+.libcard figcaption { padding: 10px 0 0; }
+.libcard a.dl, .libcard a.dl.rep { width: 84px; padding: 5px 0; text-align: center; box-sizing: border-box; }
+.libcard a.dl.rep { background: #FFF; border-color: rgba(0,0,0,.42); color: var(--spd-ink, #131313); }
+.libcard a.dl:hover, a.dlbtn:hover, .pdfdd a:hover { text-decoration: none; }
+/* 제품별 이미지 전체 다운로드 */
+p.allzip { margin-top: 12px; }
+/* PDF로 저장 · 전반 · 후반 교안 PDF 두 파일 */
+.pdfdd { position: relative; display: inline-block; }
+.pdfdd .pdfm { display: none; position: absolute; right: 0; top: 100%; z-index: 60; min-width: 140px; padding-top: 6px; }
+.pdfdd:hover .pdfm, .pdfdd:focus-within .pdfm { display: block; }
+.pdfdd .pdfm a { display: block; padding: 10px 14px; background: #FFF; border: .5px solid rgba(0,0,0,.42); border-top: 0; color: var(--spd-ink, #131313); font-size: 14px; line-height: 20px; text-decoration: none; white-space: nowrap; }
+.pdfdd .pdfm a:first-child { border-top: .5px solid rgba(0,0,0,.42); }
+.libcard a.dl, .libcard a.dl.rep { width: 74px; }
+.libcard .dls { display: grid; grid-template-columns: repeat(3, minmax(0, 84px)); justify-content: start; gap: 6px; }
+.libcard a.dl, .libcard a.dl.rep { width: 100%; overflow: hidden; text-overflow: clip; }
+@media (max-width: 1279px) { .libgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 559px) { .libgrid { grid-template-columns: 1fr; } }
+/* 2026-11-26 대표 지시 「로고 섬네일 흐린 회색 면 · 제품별 그룹핑은 여백 기준 + 선」 */
+.libgrid.logo .libcard:not(.dark) .lt { background: var(--spd-layer2, #F3F3F3); }
+.libgrid { column-gap: 24px; row-gap: 40px; }
+.libcard { padding-bottom: 16px; border-bottom: .5px solid var(--spd-rule-mid, #C6C6C6); }
+main h2[id^="g"] { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--spd-ink, #131313); }
+main h2[id^="g"] + .libgrid, main h2[id^="g"] + p.allzip { margin-top: 16px; }
+main section h3 { margin-top: 40px; }
+main h2#g1 { border-top: 0; padding-top: 0; }
+/* 2026-11-26 수정: 섹션 구분선은 기본 section 선 하나만, 카드 밑줄 제거, 섬네일 테두리로 카드 구분 */
+main h2[id^="g"] { margin-top: 0; padding-top: 0; border-top: 0; }
+.libcard { padding-bottom: 0; border-bottom: 0; }
+.libcard .lt { border: .5px solid var(--spd-rule-mid, #C6C6C6); box-sizing: border-box; }
+.libcard.dark .lt { border-color: #1D1D1D; }
+/* 버튼은 테두리 대신 회색 면(예약 상품용만 검정) */
+.libcard a.dl, .libcard a.dl.rep { background: var(--spd-gray100, #E9E9E9); border-color: var(--spd-gray100, #E9E9E9); }
+.libcard a.dl.main { background: var(--spd-ink, #131313); border-color: var(--spd-ink, #131313); color: #FFF; }
+/* 섬네일-버튼 간격 축소 */
+.libcard figcaption { padding-top: 8px; }
+.libcard .dls { margin-top: 0; }
+.libcard figcaption b + .dls { margin-top: 8px; }
+/* 실내 사진 섬네일은 칸을 꽉 채움(위아래 흰 여백 없음) */
+.libcard .lt img[src*="/in_"] { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+/* 섹션 제목 + 전체 다운로드 버튼 한 줄, 버튼 우측 정렬 */
+.sechd { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sechd h2 { margin: 0 !important; }
+.sechd .dlbtn { flex-shrink: 0; }
+.sechd { flex-wrap: wrap; }
+@media (max-width: 559px) { .sechd { flex-direction: column; align-items: flex-start; gap: 12px; } }
+/* 예약 상품용 버튼은 맨 오른쪽 */
+.libcard a.dl.main { order: 9; }
+/* 묶음 제목 삭제 후 묶음 사이는 여백으로 */
+.libgrid + .libgrid { margin-top: 56px; }
+/* 자료실 머리말 행간 축소 */
+section.head.lib .kicker { margin-bottom: 4px; }
+section.head.lib h1 { line-height: 1.15; margin-bottom: 8px; }
+section.head.lib .lead { line-height: 1.5; }
+/* E7 대표 사진(외관 · 실내) 섬네일은 칸을 꽉 채움 */
+.libcard .lt img[src*="/대표_"] { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+.libgrid + .libgrid { margin-top: 40px; }
+.libgrid + .libgrid { margin-top: 56px; }
+/* 같은 섹션 안 묶음(럭스 · 프리미어 · 계약 상담 · 대표 사진) 사이는 크게 띄움 */
+main section .libgrid + h3 { margin-top: 80px !important; }
